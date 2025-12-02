@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="border_gold">#D4AF3733</color>
+    <color name="border_light">#E5E7EB</color>
+    <color name="cream_background">#FDFBF7</color>
+    <color name="error">#EF4444</color>
+    <color name="gold_dark">#AA8C2C</color>
+    <color name="gold_light">#E8D48A</color>
+    <color name="gold_primary">#D4AF37</color>
+    <color name="info">#3B82F6</color>
+    <color name="navbar_background">#1A1A1A</color>
+    <color name="success">#10B981</color>
+    <color name="text_light">#9CA3AF</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="warning">#F59E0B</color>
+    <color name="white">#FFFFFF</color>
+    <string name="add_to_cart">Agregar</string>
+    <string name="app_name">Rincón Perfumes</string>
+    <string name="cart_checkout">Confirmar Compra</string>
+    <string name="cart_clear">Vaciar Carrito</string>
+    <string name="cart_discount">Descuento</string>
+    <string name="cart_empty">Tu carrito está vacío</string>
+    <string name="cart_subtotal">Subtotal</string>
+    <string name="cart_tax">IVA (19%)</string>
+    <string name="cart_total">Total</string>
+    <string name="clear_filters">Limpiar Filtros</string>
+    <string name="email_label">Correo electrónico</string>
+    <string name="error_generic">Ha ocurrido un error</string>
+    <string name="filter_brand">Marca</string>
+    <string name="filter_category">Categoría</string>
+    <string name="filter_gender">Género</string>
+    <string name="loading">Cargando...</string>
+    <string name="login_button">Ingresar</string>
+    <string name="login_title">Iniciar Sesión</string>
+    <string name="logout_button">Cerrar Sesión</string>
+    <string name="nav_cart">Carrito</string>
+    <string name="nav_catalog">Catálogo</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_orders">Mis Pedidos</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="out_of_stock">Agotado</string>
+    <string name="password_label">Contraseña</string>
+    <string name="register_button">Registrarse</string>
+    <string name="register_title">Crear Cuenta</string>
+    <string name="success_added_cart">Producto agregado al carrito</string>
+    <string name="success_order">¡Pedido realizado con éxito!</string>
+    <style name="Theme.RinconPerfumes" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/navbar_background</item>
+        <item name="android:navigationBarColor">@color/navbar_background</item>
+        <item name="android:windowBackground">@color/cream_background</item>
+    </style>
+</resources>

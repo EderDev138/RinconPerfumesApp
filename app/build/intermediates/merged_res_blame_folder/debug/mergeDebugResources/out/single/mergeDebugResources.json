@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "cl.duoc.rinconperfumes.app-debug-74:/xml_backup_rules.xml.flat",
+        "source": "cl.duoc.rinconperfumes.app-main-76:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "cl.duoc.rinconperfumes.app-debug-74:/xml_data_extraction_rules.xml.flat",
+        "source": "cl.duoc.rinconperfumes.app-main-76:/xml/data_extraction_rules.xml"
+    }
+]
