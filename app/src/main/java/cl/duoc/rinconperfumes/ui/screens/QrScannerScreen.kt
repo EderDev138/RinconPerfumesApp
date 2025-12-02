@@ -27,6 +27,10 @@ import cl.duoc.rinconperfumes.ui.components.CameraPreview
 import cl.duoc.rinconperfumes.ui.theme.*
 import cl.duoc.rinconperfumes.viewmodel.QrUiState
 import cl.duoc.rinconperfumes.viewmodel.ValidacionResultado
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.barcode.BarcodeScanning
 
 /**
  * Pantalla de escaneo de QR para empleados
@@ -42,7 +46,34 @@ fun QrScannerScreen(
     onClose: () -> Unit
 ) {
     val context = LocalContext.current
-    
+
+
+    val galleryLauncher = rememberLauncherForActivityResult(
+        contract = PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            try {
+                // Crear imagen para ML Kit desde la URI seleccionada
+                val image = InputImage.fromFilePath(context, uri)
+                val scanner = BarcodeScanning.getClient()
+
+                // Procesar la imagen estática
+                scanner.process(image)
+                    .addOnSuccessListener { barcodes ->
+                        val qrCode = barcodes.firstOrNull()?.rawValue
+                        if (qrCode != null) {
+                            onQrScanned(qrCode) // <--- Llamamos a tu función de éxito
+                        } else {
+                            // Opcional: Mostrar Toast "No se encontró QR"
+                        }
+                    }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+
     // Estado del permiso de cámara
     var hasCameraPermission by remember {
         mutableStateOf(
@@ -70,11 +101,11 @@ fun QrScannerScreen(
     // Estado para entrada manual
     var codigoManual by remember { mutableStateOf("") }
     var modoManual by remember { mutableStateOf(false) }
-    
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { 
+                title = {
                     Text(
                         text = "Validar Retiro",
                         fontWeight = FontWeight.Bold
@@ -94,6 +125,17 @@ fun QrScannerScreen(
                     navigationIconContentColor = GoldPrimary
                 ),
                 actions = {
+                    IconButton(onClick = {
+                    galleryLauncher.launch(
+                        PickVisualMediaRequest(PickVisualMedia.ImageOnly)
+                    )
+                }) {
+                    Icon(
+                        imageVector = Icons.Default.Image, // Asegúrate de tener este icono o usa otro
+                        contentDescription = "Cargar de Galería",
+                        tint = GoldPrimary
+                    )
+                }
                     // Botón para alternar entre modos
                     IconButton(
                         onClick = { 
