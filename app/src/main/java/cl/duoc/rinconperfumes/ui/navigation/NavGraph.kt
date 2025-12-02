@@ -265,25 +265,32 @@ fun RinconPerfumesNavHost(
                 cantidadCarrito = carritoState.cantidadTotal,
                 currentRoute = Rutas.Carrito.ruta
             ) {
+                // [CORRECCIÓN] Actualizado para coincidir con CarritoScreen.kt
                 CarritoScreen(
                     carritoState = carritoState,
-                    onAumentarCantidad = { item ->
-                        carritoViewModel.aumentarCantidad(item, authState.clienteId)
+                    isLoggedIn = authState.isLoggedIn, // Se agregó este parámetro obligatorio
+                    onNavigateBack = {
+                        navController.popBackStack()
                     },
-                    onDisminuirCantidad = { item ->
-                        carritoViewModel.disminuirCantidad(item, authState.clienteId)
+                    onActualizarCantidad = { id, cantidad ->
+                        // Debes implementar esta función en tu ViewModel si no existe
+                        // o usar lógica para aumentar/disminuir según la diferencia
+                        carritoViewModel.actualizarCantidad(id, cantidad, authState.clienteId)
                     },
-                    onEliminarItem = { item ->
-                        carritoViewModel.eliminarItem(item, authState.clienteId)
+                    onEliminarItem = { id ->
+                        carritoViewModel.eliminarItem(id, authState.clienteId)
                     },
                     onVaciarCarrito = {
                         authState.clienteId?.let { carritoViewModel.vaciarCarrito(it) }
                     },
-                    onIrACheckout = {
+                    onIrACatalogo = { // Antes era onSeguirComprando
+                        navController.navigate(Rutas.Catalogo.ruta)
+                    },
+                    onProcederCheckout = { // Antes era onIrACheckout
                         navController.navigate(Rutas.Checkout.ruta)
                     },
-                    onSeguirComprando = {
-                        navController.navigate(Rutas.Catalogo.ruta)
+                    onIrALogin = {
+                        navController.navigate(Rutas.Login.ruta)
                     },
                     formatearPrecio = { valor ->
                         pedidoViewModel.formatearPrecio(valor)

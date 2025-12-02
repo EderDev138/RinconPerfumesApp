@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import cl.duoc.rinconperfumes.api.ApiService
 
 /**
  * Estado de la UI del QR
@@ -47,8 +48,8 @@ data class ValidacionResultado(
  * ViewModel para gestión de códigos QR
  */
 class QrViewModel : ViewModel() {
-    
-    private val api = RetrofitProvider.apiService
+
+    private val api: ApiService = RetrofitProvider.create()
     private val gson = Gson()
     
     private val _uiState = MutableStateFlow(QrUiState())
